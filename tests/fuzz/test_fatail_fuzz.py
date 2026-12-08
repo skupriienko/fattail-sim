@@ -1,13 +1,13 @@
-"""Fuzz tests for fat-tail-crisis-sim."""
+"""Fuzz tests for fattail-sim."""
 from __future__ import annotations
 
 import io
 
-from fat_tail_crisis_sim import (
+from fattail_sim import (
     compute_roche_org_limit_raw,
     simulate_fatail_runway_raw,
 )
-from fat_tail_crisis_sim.mcp_server import MAX_STDIN_LINE_BYTES, run_stdio_server
+from fattail_sim.mcp_server import MAX_STDIN_LINE_BYTES, run_stdio_server
 
 
 def test_fuzz_extreme_parameters() -> None:

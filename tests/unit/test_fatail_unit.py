@@ -1,7 +1,7 @@
-"""Unit tests for fat-tail-crisis-sim."""
+"""Unit tests for fattail-sim."""
 from __future__ import annotations
 
-from fat_tail_crisis_sim import (
+from fattail_sim import (
     audit_crisis_posture,
     compare_crisis_scenarios,
     compute_roche_org_limit_raw,

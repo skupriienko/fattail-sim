@@ -1,4 +1,4 @@
-"""Command-line interface for fat-tail-crisis-sim (9 subcommands)."""
+"""Command-line interface for fattail-sim (9 subcommands)."""
 from __future__ import annotations
 
 import argparse
@@ -21,7 +21,7 @@ def _emit(data: Any) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        prog="fat-tail-crisis-sim",
+        prog="fattail-sim",
         description="SplitMix64 Pareto fat-tail runway simulator and Roche-Limit org calculator.",
     )
     sub = parser.add_subparsers(dest="command", required=True)

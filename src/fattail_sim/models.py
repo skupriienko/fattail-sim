@@ -1,4 +1,4 @@
-"""Typed data models for fat-tail-crisis-sim."""
+"""Typed data models for fattail-sim."""
 from __future__ import annotations
 
 from dataclasses import dataclass

@@ -1,10 +1,10 @@
-"""Hypothesis property tests for fat-tail-crisis-sim."""
+"""Hypothesis property tests for fattail-sim."""
 from __future__ import annotations
 
 from hypothesis import given
 from hypothesis import strategies as st
 
-from fat_tail_crisis_sim import (
+from fattail_sim import (
     compute_roche_org_limit_raw,
     simulate_fatail_runway_raw,
 )

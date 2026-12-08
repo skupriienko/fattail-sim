@@ -1,4 +1,4 @@
-"""Integration tests for fat-tail-crisis-sim CLI, MCP server, and 0-Cyrillic purity."""
+"""Integration tests for fattail-sim CLI, MCP server, and 0-Cyrillic purity."""
 from __future__ import annotations
 
 import io
@@ -6,8 +6,8 @@ import json
 import re
 from pathlib import Path
 
-from fat_tail_crisis_sim.cli import main as cli_main
-from fat_tail_crisis_sim.mcp_server import PROTOCOL_VERSION, TOOLS, run_stdio_server
+from fattail_sim.cli import main as cli_main
+from fattail_sim.mcp_server import PROTOCOL_VERSION, TOOLS, run_stdio_server
 
 
 def test_cli_and_mcp_roundtrip(tmp_path: Path) -> None:

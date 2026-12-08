@@ -1,7 +1,7 @@
-"""Deterministic mutation tests for fat-tail-crisis-sim."""
+"""Deterministic mutation tests for fattail-sim."""
 from __future__ import annotations
 
-from fat_tail_crisis_sim import (
+from fattail_sim import (
     compute_roche_org_limit_raw,
     simulate_fatail_runway_raw,
 )
