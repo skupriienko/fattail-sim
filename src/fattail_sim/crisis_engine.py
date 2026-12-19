@@ -1,4 +1,5 @@
 """Composite fat-tail runway & Roche-Limit organizational crisis simulator."""
+
 from __future__ import annotations
 
 from typing import Any
@@ -62,7 +63,9 @@ def compare_crisis_scenarios(
         barbell_safe_ratio=float(scenario_b.get("barbell_safe_ratio", 0.85)),
         backend=backend,
     )
-    delta_survival = round(float(res_b["survival_probability"]) - float(res_a["survival_probability"]), 4)
+    delta_survival = round(
+        float(res_b["survival_probability"]) - float(res_a["survival_probability"]), 4
+    )
     return {
         "scenario_a": res_a,
         "scenario_b": res_b,
@@ -82,7 +85,9 @@ def audit_crisis_posture(
 ) -> dict[str, Any]:
     """Run joint financial fat-tail runway and Roche-Limit organizational stress audit."""
     runway = simulate_fatail_runway_raw(cash_reserve, monthly_burn, months=months, backend=backend)
-    roche = compute_roche_org_limit_raw(headcount, management_layers=management_layers, backend=backend)
+    roche = compute_roche_org_limit_raw(
+        headcount, management_layers=management_layers, backend=backend
+    )
     ok = float(runway["survival_probability"]) >= 0.70 and float(roche["tidal_ratio"]) <= 1.0
     return {
         "ok": ok,

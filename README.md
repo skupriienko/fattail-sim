@@ -52,11 +52,15 @@ runway = simulate_fatail_runway_raw(
 )
 print(runway["status"], runway["survival_probability"], runway["cvar_99_cash"])
 
-roche = compute_roche_org_limit_raw(24, management_layers=2, avg_span_of_control=6.0, coupling_density=0.35)
+roche = compute_roche_org_limit_raw(
+    24, management_layers=2, avg_span_of_control=6.0, coupling_density=0.35
+)
 print(roche["status"], roche["roche_headcount_limit"], roche["velocity_retention"])
 
 sweep = run_barbell_sweep(500_000.0, 25_000.0, months=18, simulations=200)
-audit = audit_crisis_posture(cash_reserve=500_000.0, monthly_burn=25_000.0, headcount=24, management_layers=2)
+audit = audit_crisis_posture(
+    cash_reserve=500_000.0, monthly_burn=25_000.0, headcount=24, management_layers=2
+)
 print(audit["verdict"])
 ```
 

@@ -1,4 +1,5 @@
 """Pure-Python fallback with exact algorithmic parity to Pure Safe Rust fat_tail_core."""
+
 from __future__ import annotations
 
 import math
@@ -29,7 +30,7 @@ def _round4(v: float) -> float:
 
 
 def ping() -> dict[str, Any]:
-    return {"worker": "python-fallback", "version": "1.0.1", "forbid_unsafe": True}
+    return {"worker": "python-fallback", "version": "1.0.2", "forbid_unsafe": True}
 
 
 def simulate_fatail_runway(

@@ -1,4 +1,5 @@
 """Rust-first dispatch layer with exact pure-Python fallback parity."""
+
 from __future__ import annotations
 
 import time
@@ -116,7 +117,9 @@ def benchmark_backends(iterations: int = 200) -> dict[str, Any]:
         r_iters = min(iters, 100)
         t1 = time.perf_counter()
         for _ in range(r_iters):
-            simulate_fatail_runway_raw(120_000.0, 5_000.0, months=12, simulations=100, backend="rust")
+            simulate_fatail_runway_raw(
+                120_000.0, 5_000.0, months=12, simulations=100, backend="rust"
+            )
             compute_roche_org_limit_raw(24, management_layers=3, backend="rust")
         rust_us = ((time.perf_counter() - t1) / r_iters) * 1_000_000.0
 

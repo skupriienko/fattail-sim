@@ -1,4 +1,5 @@
 """Quickstart example for fattail-sim: runway simulation, barbell sweep, Roche limit, and crisis audit."""
+
 from __future__ import annotations
 
 import json

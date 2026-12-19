@@ -1,4 +1,5 @@
 """fattail-sim: SplitMix64 Pareto fat-tail runway simulator and Roche-Limit org calculator."""
+
 from __future__ import annotations
 
 from .crisis_engine import audit_crisis_posture, compare_crisis_scenarios, run_barbell_sweep
@@ -27,4 +28,4 @@ __all__ = [
     "verify_license_token",
 ]
 
-__version__ = "1.0.1"
+__version__ = "1.0.2"

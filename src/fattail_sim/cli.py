@@ -1,4 +1,5 @@
 """Command-line interface for fattail-sim (9 subcommands)."""
+
 from __future__ import annotations
 
 import argparse
@@ -26,7 +27,9 @@ def main(argv: list[str] | None = None) -> int:
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
-    p_sim = sub.add_parser("simulate-runway", help="Run SplitMix64 Pareto fat-tail runway simulation")
+    p_sim = sub.add_parser(
+        "simulate-runway", help="Run SplitMix64 Pareto fat-tail runway simulation"
+    )
     p_sim.add_argument("--cash", type=float, default=120_000.0)
     p_sim.add_argument("--burn", type=float, default=5_000.0)
     p_sim.add_argument("--months", type=int, default=12)
@@ -36,7 +39,9 @@ def main(argv: list[str] | None = None) -> int:
     p_sim.add_argument("--barbell", type=float, default=0.85)
     p_sim.add_argument("--seed", type=int, default=42)
 
-    p_roche = sub.add_parser("roche-limit", help="Compute Roche-Limit team-size and velocity retention")
+    p_roche = sub.add_parser(
+        "roche-limit", help="Compute Roche-Limit team-size and velocity retention"
+    )
     p_roche.add_argument("--headcount", type=int, default=18)
     p_roche.add_argument("--layers", type=int, default=2)
     p_roche.add_argument("--span", type=float, default=6.0)
@@ -60,7 +65,9 @@ def main(argv: list[str] | None = None) -> int:
     p_aud.add_argument("--headcount", type=int, default=18)
     p_aud.add_argument("--layers", type=int, default=2)
 
-    p_lic = sub.add_parser("verify-license", help="Verify Community Seed or commercial license token")
+    p_lic = sub.add_parser(
+        "verify-license", help="Verify Community Seed or commercial license token"
+    )
     p_lic.add_argument("--token", default=None)
 
     p_bench = sub.add_parser("benchmark", help="Benchmark Python fallback vs Pure Safe Rust worker")

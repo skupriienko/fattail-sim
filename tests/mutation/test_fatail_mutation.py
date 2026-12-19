@@ -1,4 +1,5 @@
 """Deterministic mutation tests for fattail-sim."""
+
 from __future__ import annotations
 
 from fattail_sim import (

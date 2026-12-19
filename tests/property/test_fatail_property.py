@@ -1,4 +1,5 @@
 """Hypothesis property tests for fattail-sim."""
+
 from __future__ import annotations
 
 from hypothesis import given
@@ -10,9 +11,14 @@ from fattail_sim import (
 )
 
 
-@given(st.floats(min_value=10_000.0, max_value=500_000.0, allow_nan=False, allow_infinity=False), st.integers(min_value=1, max_value=50))
+@given(
+    st.floats(min_value=10_000.0, max_value=500_000.0, allow_nan=False, allow_infinity=False),
+    st.integers(min_value=1, max_value=50),
+)
 def test_simulation_tail_ordering_and_bounds(cash: float, seed: int) -> None:
-    res = simulate_fatail_runway_raw(cash, 5_000.0, months=6, simulations=100, seed=seed, backend="python")
+    res = simulate_fatail_runway_raw(
+        cash, 5_000.0, months=6, simulations=100, seed=seed, backend="python"
+    )
     assert 0.0 <= res["survival_probability"] <= 1.0
     assert res["cvar_99_cash"] <= res["var_95_cash"] <= res["median_final_cash"]
 
