@@ -4,7 +4,7 @@
 
 **Stop Gaussian runway models from blinding you to black-swan ruin and coordination collapse.** `fattail-sim` is a zero-dependency SplitMix64 Pareto fat-tail runway Monte-Carlo simulator (VaR 95%, CVaR 99%, Taleb Barbell) and Roche-Limit organizational velocity calculator with a Pure Safe Rust core, CLI, and MCP server.
 
-## Why It Exists
+## The Problem: Gaussian Runway Blindness & Roche-Limit Collapse
 
 Standard cash-runway spreadsheets assume thin-tailed, Gaussian variance. In reality, liquidity crunches, customer churn spikes, and macro shocks follow heavy-tailed Pareto distributions where a single extreme month dominates survival. At the same time, scaling headcount without accounting for management layers and cross-team coupling pushes organizations past their **Roche Limit**, turning extra hires into net-negative velocity. `fattail-sim` quantifies both failure modes deterministically.
 
@@ -17,7 +17,7 @@ pip install "git+https://github.com/skupriienko/fattail-sim.git"
 cargo build --release --manifest-path rust/Cargo.toml
 ```
 
-## CLI Quickstart
+## Quickstart
 
 Available subcommands: `simulate-runway`, `roche-limit`, `barbell-sweep`, `stress-report`, `compare-scenarios`, `audit-crisis`, `verify-license`, `benchmark`, `mcp`.
 
@@ -87,6 +87,18 @@ Expose all 8 tools over stdio JSON-RPC 2.0 (`MCP 2026-07-28`) via `fattail-sim-m
 - **Roche-Limit Org Velocity Model (`compute_roche_org_limit_raw`)**: Computes `roche_headcount_limit`, `effective_comm_channels`, `bureaucratic_tidal_stress`, `tidal_ratio`, and `velocity_retention` from `headcount`, `management_layers`, `avg_span_of_control`, and `coupling_density`.
 - **Rust-First Subprocess Dispatch (`src/fattail_sim/rust_core/worker.py`)**: Streams line-delimited JSON to `fat-tail-worker --worker` compiled with `#![forbid(unsafe_code)]`, falling back transparently to bit-identical pure Python when the binary is absent.
 - **Specification**: See [`docs/spec.md`](docs/spec.md) for full data contracts and invariants.
+
+## Competitive Comparison Matrix
+
+
+| Capability | Ad-Hoc Scripts / Prompts | General Agent Frameworks | `fattail-sim` |
+| :--- | :--- | :--- | :--- |
+| Deterministic Offline Execution | Inconsistent | Often non-deterministic | Yes (local-first, repeatable) |
+| Runtime Dependencies | Varies | Heavy SDK / LLM stacks | Zero external runtime deps |
+| CI/CD Exit-Code Gate | Manual | Custom glue required | Built-in CLI + JSON output |
+| Stdio MCP Integration | None | Adapter required | Native stdio JSON-RPC |
+| Auditability & Spec Traceability | Low | Opaque | Explicit rules & FMEA docs |
+
 
 ## When NOT to Use
 
