@@ -90,14 +90,13 @@ Expose all 8 tools over stdio JSON-RPC 2.0 (`MCP 2026-07-28`) via `fattail-sim-m
 
 ## Competitive Comparison Matrix
 
-
-| Capability | Ad-Hoc Scripts / Prompts | General Agent Frameworks | `fattail-sim` |
-| :--- | :--- | :--- | :--- |
-| Deterministic Offline Execution | Inconsistent | Often non-deterministic | Yes (local-first, repeatable) |
-| Runtime Dependencies | Varies | Heavy SDK / LLM stacks | Zero external runtime deps |
-| CI/CD Exit-Code Gate | Manual | Custom glue required | Built-in CLI + JSON output |
-| Stdio MCP Integration | None | Adapter required | Native stdio JSON-RPC |
-| Auditability & Spec Traceability | Low | Opaque | Explicit rules & FMEA docs |
+| Capability | `fattail-sim` (`v1.0.1`) | `PyMC` | `Riskfolio-Lib` | `QuantLib` |
+| :--- | :--- | :--- | :--- | :--- |
+| Primary focus | Fat-tail runway + org Roche limit | Bayesian inference | Portfolio optimization | Derivatives & treasury |
+| Runtime dependencies | **0 (Python + Safe Rust)** | NumPy/PyTensor/SciPy | NumPy/SciPy/CVXPY | C++ / SWIG |
+| Pareto Type-I `CVaR 99%` | **Yes** (built-in) | Custom model | **Yes** (CVaR opt) | Custom MC |
+| Exact cross-lang PRNG | **Yes** (`SplitMix64`) | NumPy/JAX | NumPy | Sobol/MT |
+| Native `stdio` MCP | **Yes** (8 tools) | No | No | No |
 
 
 ## When NOT to Use
